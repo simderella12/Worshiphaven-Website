@@ -1,4 +1,4 @@
-/* Direção A: "Moderno e claro", na linha visual da Worship Haven (azul + dourado, fonte Outfit) */
+/* Cores e fontes do guia (direção A, na linha visual da Worship Haven) */
 @font-face{font-family:'Outfit';font-style:normal;font-display:swap;font-weight:100 900;src:url(fontes/outfit.woff2) format('woff2')}
 :root{
   --fundo:#F5F6FA; --cartao:#FFFFFF; --topo-fundo:#FFFFFF; --borda:#E1E4EE;

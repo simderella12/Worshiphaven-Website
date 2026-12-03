@@ -1,4 +1,4 @@
-/* Estrutura comum aos dois temas. As cores e fontes ficam em tema-a.css / tema-b.css */
+/* Estrutura comum aos dois temas. As cores e fontes ficam em tema.css */
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--fundo);color:var(--texto);font-family:var(--fonte-texto);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}

@@ -17,13 +17,9 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="{{ site.nome }}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-{%- if site.tema == "b" %}
-<link rel="preload" href="/pt-br/estilo/fontes/inter.woff2" as="font" type="font/woff2" crossorigin>
-{%- else %}
 <link rel="preload" href="/pt-br/estilo/fontes/outfit.woff2" as="font" type="font/woff2" crossorigin>
-{%- endif %}
 <link rel="stylesheet" href="/pt-br/estilo/base.css">
-<link rel="stylesheet" href="/pt-br/estilo/tema-{{ site.tema }}.css">
+<link rel="stylesheet" href="/pt-br/estilo/tema.css">
 {%- for bloco in jsonld %}
 <script type="application/ld+json">{{ bloco | json | safe }}</script>
 {%- endfor %}

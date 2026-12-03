@@ -6,7 +6,7 @@ const PRECOS = {
   "assinatura": "Assinatura",
   "pago": "Pago",
 };
-const PLATAFORMAS = { ios: "iPhone e iPad", android: "Android", web: "Web" };
+const PLATAFORMAS = { ios: "iPhone", android: "Android", web: "Web" };
 const nomesIdiomas = new Intl.DisplayNames(["pt-BR"], { type: "language" });
 let appsPorSlug = {};
 

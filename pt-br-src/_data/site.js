@@ -7,7 +7,6 @@ export default {
   // Em produção, os artigos marcados como rascunho NÃO são publicados.
   producao: ambiente === "production",
   ambiente,
-  tema: process.env.TEMA || "a",
   analytics: ambiente !== "local",
   ano: new Date().getUTCFullYear(),
 };

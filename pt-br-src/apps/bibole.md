@@ -5,7 +5,7 @@ descricao: "Jogo de palavras diário: adivinhe a palavra de cinco letras e desbl
 categorias: [jogos-biblicos]
 plataformas: []
 preco: ""
-idiomas: []
+idiomas: [pt]
 app_store: ""
 google_play: ""
 site_oficial: "https://www.worshiphaven.io/bibole/support"
