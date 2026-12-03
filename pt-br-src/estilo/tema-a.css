@@ -1,0 +1,13 @@
+/* Direção A: "Moderno e claro", na linha visual da Worship Haven (azul + dourado, fonte Outfit) */
+@font-face{font-family:'Outfit';font-style:normal;font-display:swap;font-weight:100 900;src:url(fontes/outfit.woff2) format('woff2')}
+:root{
+  --fundo:#F5F6FA; --cartao:#FFFFFF; --topo-fundo:#FFFFFF; --borda:#E1E4EE;
+  --texto:#2A2E4A; --titulo:#1B1E3A; --suave:#5B6080;
+  --primaria:#2F4AA0; --primaria-suave:#E7ECF8; --destaque:#F0B429;
+  --link:#2F4AA0; --link-hover:#1F3478;
+  --selo-fundo:#EEF0F6; --selo-texto:#3B4060; --pt-fundo:#E3F4EA; --pt-texto:#14633A;
+  --patrocinado:#B4570B; --patrocinado-fundo:#FFFBF3; --patrocinado-borda:#F0C98A;
+  --fonte-texto:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif; --fonte-titulo:var(--fonte-texto);
+  --peso-h1:700; --peso-h2:700; --titulo-espacamento:-.02em;
+  --raio:16px; --raio-peq:9px; --raio-botao:12px;
+}

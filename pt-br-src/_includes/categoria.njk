@@ -1,0 +1,22 @@
+---
+layout: base.njk
+---
+{%- set slug = page.fileSlug -%}
+{%- set lista = collections.apps | daCategoria(slug) -%}
+<header class="cabecalho-pagina">
+  <h1>{{ h1 or ("Apps de " + nome) }}</h1>
+  <div class="intro">{{ content | safe }}</div>
+</header>
+{%- if lista | length %}
+<p class="contagem">{{ lista | length }} {{ "app" if lista | length == 1 else "apps" }} nesta categoria, em ordem alfabética.</p>
+<div class="grade-cartoes">{% for a in lista %}{% cartao a %}{% endfor %}</div>
+{%- else %}
+<p class="vazio">Ainda não há apps nesta categoria. Conhece um bom app? <a href="/pt-br/sugira-um-app">Sugira aqui</a>.</p>
+{%- endif %}
+{%- set arts = collections.artigos | daCategoriaArtigo(slug) %}
+{%- if arts | length %}
+<h2>Artigos relacionados</h2>
+<ul class="lista-links">{% for a in arts %}<li><a href="{{ a.url | limpa }}">{{ a.data.nome }}</a></li>{% endfor %}</ul>
+{%- endif %}
+<h2>Outras categorias</h2>
+<ul class="lista-categorias">{% for c in collections.categorias | semEste(page.url) %}<li><a href="{{ c.url | limpa }}">{{ c.data.nome }}</a></li>{% endfor %}</ul>

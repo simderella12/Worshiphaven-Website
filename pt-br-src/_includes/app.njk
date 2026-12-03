@@ -1,0 +1,53 @@
+---
+layout: base.njk
+---
+{%- set slug = page.fileSlug -%}
+<article class="app-pagina">
+  <header class="app-cabecalho">
+    <img class="icone icone-grande" src="/pt-br/icones/{{ slug }}.png" alt="Ícone do app {{ nome }}" width="96" height="96">
+    <div>
+      {%- if patrocinado %}<p class="selo selo-patrocinado">Patrocinado</p>{% endif %}
+      {%- if em_breve %}<p class="selo selo-breve">Em breve</p>{% endif %}
+      <h1>{{ nome }}</h1>
+      {%- if desenvolvedor %}<p class="dev">por {{ desenvolvedor }}</p>{% endif %}
+    </div>
+  </header>
+
+  <p class="app-descricao">{{ descricao }}</p>
+  {%- if content | trim %}<div class="texto">{{ content | safe }}</div>{% endif %}
+
+  {%- set rel = "sponsored noopener" if patrocinado else "noopener" %}
+  <div class="botoes">
+    {%- if app_store %}<a class="botao" href="{{ app_store }}" rel="{{ rel }}">Ver na App Store</a>{% endif %}
+    {%- if google_play %}<a class="botao" href="{{ google_play }}" rel="{{ rel }}">Ver no Google Play</a>{% endif %}
+    {%- if site_oficial %}<a class="botao botao-secundario" href="{{ site_oficial }}" rel="{{ rel }}">Site oficial</a>{% endif %}
+  </div>
+
+  <h2>Informações</h2>
+  <dl class="fichas">
+    <div><dt>Em português?</dt><dd>{% if idiomas | length == 0 %}Não verificado{% elif "pt" in idiomas %}Sim{% else %}Não, segundo a loja{% endif %}</dd></div>
+    <div><dt>Preço</dt><dd>{{ preco | preco }}</dd></div>
+    <div><dt>Plataformas</dt><dd>{% if plataformas | length %}{% for p in plataformas %}{{ p | plataforma }}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}Não verificado{% endif %}</dd></div>
+    {%- set nomes = idiomas | idiomasOrdenados %}
+    <div><dt>Idiomas</dt><dd>{% if nomes | length > 12 %}{{ nomes | length }} idiomas, incluindo {{ nomes.slice(0,8) | join(", ") }} e outros{% elif nomes | length %}{{ nomes | join(", ") }}{% else %}Não verificado{% endif %}</dd></div>
+    <div><dt>Categorias</dt><dd>{% for c in categorias %}{% set cat = collections.categorias | categoriaPorSlug(c) %}{% if cat %}<a href="{{ cat.url | limpa }}">{{ cat.data.nome }}</a>{% if not loop.last %}, {% endif %}{% endif %}{% endfor %}</dd></div>
+    <div><dt>Dados conferidos em</dt><dd><time datetime="{{ verificado_em | dataISO }}">{{ verificado_em | dataBR }}</time></dd></div>
+  </dl>
+  <p class="nota">Informações conferidas nas lojas oficiais na data acima. Preços e idiomas podem mudar: confira na loja antes de baixar.</p>
+
+  {%- set arts = collections.artigos | comApp(slug) %}
+  {%- if arts | length %}
+  <h2>Citado nos artigos</h2>
+  <ul class="lista-links">{% for a in arts %}<li><a href="{{ a.url | limpa }}">{{ a.data.nome }}</a></li>{% endfor %}</ul>
+  {%- endif %}
+
+  {%- if categorias | length %}
+  {%- set cat = collections.categorias | categoriaPorSlug(categorias[0]) %}
+  {%- set outros = collections.apps | daCategoria(categorias[0]) | semEste(page.url) %}
+  {%- if cat and outros | length %}
+  <h2>Mais apps em {{ cat.data.nome }}</h2>
+  <div class="grade-cartoes">{% for a in outros.slice(0, 4) %}{% cartao a %}{% endfor %}</div>
+  <p><a href="{{ cat.url | limpa }}">Ver todos: {{ cat.data.h1 or cat.data.nome }} →</a></p>
+  {%- endif %}
+  {%- endif %}
+</article>

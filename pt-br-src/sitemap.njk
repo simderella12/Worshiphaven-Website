@@ -1,0 +1,23 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ site.url }}/</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>{{ site.url }}/bibole/support</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>{{ site.url }}/bibole/privacy</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>{{ site.url }}/pt-br</loc></url>
+{%- for c in collections.categorias %}
+  <url><loc>{{ site.url }}{{ c.url | limpa }}</loc></url>
+{%- endfor %}
+{%- for a in collections.apps %}
+  <url><loc>{{ site.url }}{{ a.url | limpa }}</loc><lastmod>{{ a.data.verificado_em | dataISO }}</lastmod></url>
+{%- endfor %}
+{%- for a in collections.artigos %}{% if not a.data.rascunho %}
+  <url><loc>{{ site.url }}{{ a.url | limpa }}</loc><lastmod>{{ a.data.atualizado_em | dataISO }}</lastmod></url>
+{%- endif %}{% endfor %}
+{%- for p in collections.paginas %}
+  <url><loc>{{ site.url }}{{ p.url | limpa }}</loc></url>
+{%- endfor %}
+</urlset>

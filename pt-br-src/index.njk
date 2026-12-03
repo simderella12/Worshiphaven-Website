@@ -1,0 +1,45 @@
+---
+layout: base.njk
+permalink: pt-br/index.html
+titulo: "Guia de Apps Cristãos em português: Bíblia, oração, devocionais e mais"
+descricao_meta: "Encontre os melhores apps cristãos em português: Bíblia, oração, devocionais, apps católicos, jogos bíblicos e mais. Dados conferidos nas lojas oficiais."
+---
+{%- set jsonld = [{"@context": "https://schema.org", "@type": "WebSite", "name": site.nome, "url": site.url + "/pt-br", "inLanguage": "pt-BR"}] -%}
+<section class="destaque">
+  <h1>Apps cristãos em português, organizados para você</h1>
+  <p class="intro">Um guia independente com apps de Bíblia, oração, devocionais, música e muito mais. Para cada app, mostramos se ele está em português, quanto custa e em quais celulares funciona.</p>
+</section>
+
+<section id="categorias" aria-labelledby="t-categorias">
+  <h2 id="t-categorias">Categorias</h2>
+  <ul class="grade-categorias">
+  {%- for c in collections.categorias %}
+    {%- set n = (collections.apps | daCategoria(c.page.fileSlug)) | length %}
+    <li><a href="{{ c.url | limpa }}"><span class="cat-icone" aria-hidden="true">{{ c.data.icone }}</span><span class="cat-nome">{{ c.data.nome }}</span><span class="cat-n">{{ n }} {{ "app" if n == 1 else "apps" }}</span></a></li>
+  {%- endfor %}
+  </ul>
+</section>
+
+<section aria-labelledby="t-recentes">
+  <h2 id="t-recentes">Apps no guia</h2>
+  <div class="grade-cartoes">{% for a in collections.apps.slice(0, 8) %}{% cartao a %}{% endfor %}</div>
+</section>
+
+<section id="artigos" aria-labelledby="t-artigos">
+  <h2 id="t-artigos">Artigos</h2>
+  {%- if collections.artigos | length %}
+  <ul class="lista-artigos">
+  {%- for a in collections.artigos %}
+    <li><a href="{{ a.url | limpa }}">{{ a.data.nome }}</a>{% if a.data.rascunho %} <span class="selo selo-breve">Rascunho</span>{% endif %}{% if a.data.resumo %}<p>{{ a.data.resumo }}</p>{% endif %}</li>
+  {%- endfor %}
+  </ul>
+  {%- else %}
+  <p class="vazio">Os primeiros artigos estão chegando.</p>
+  {%- endif %}
+</section>
+
+<section class="chamada">
+  <h2>Conhece um app cristão que deveria estar aqui?</h2>
+  <p>Conte para a gente. Toda sugestão é analisada.</p>
+  <a class="botao" href="/pt-br/sugira-um-app">Sugira um app</a>
+</section>

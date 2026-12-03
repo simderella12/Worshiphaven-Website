@@ -1,0 +1,18 @@
+---
+layout: base.njk
+og_tipo: article
+---
+<article class="artigo">
+  <header class="cabecalho-pagina">
+    <h1>{{ nome }}</h1>
+    {%- if resumo %}<p class="intro">{{ resumo }}</p>{% endif %}
+    <p class="nota">Atualizado em <time datetime="{{ atualizado_em | dataISO }}">{{ atualizado_em | dataBR }}</time>. Nenhum app pagou para aparecer nesta lista{% if apps_patrocinados %}, exceto os marcados como "Patrocinado"{% endif %}.</p>
+  </header>
+  <div class="texto">{{ content | safe }}</div>
+</article>
+{%- if categorias | length %}
+<aside class="relacionados">
+  <h2>Veja também</h2>
+  <ul class="lista-categorias">{% for c in categorias %}{% set cat = collections.categorias | categoriaPorSlug(c) %}{% if cat %}<li><a href="{{ cat.url | limpa }}">{{ cat.data.h1 or cat.data.nome }}</a></li>{% endif %}{% endfor %}</ul>
+</aside>
+{%- endif %}

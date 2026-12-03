@@ -1,0 +1,79 @@
+{%- set urlLimpa = page.url | limpa -%}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ titulo }}</title>
+<meta name="description" content="{{ descricao_meta }}">
+<link rel="canonical" href="{{ site.url }}{{ urlLimpa }}">
+{%- if rascunho %}
+<meta name="robots" content="noindex, nofollow">
+{%- endif %}
+<meta property="og:title" content="{{ titulo }}">
+<meta property="og:description" content="{{ descricao_meta }}">
+<meta property="og:type" content="{{ og_tipo or 'website' }}">
+<meta property="og:url" content="{{ site.url }}{{ urlLimpa }}">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="{{ site.nome }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{%- if site.tema == "b" %}
+<link rel="preload" href="/pt-br/estilo/fontes/inter.woff2" as="font" type="font/woff2" crossorigin>
+{%- else %}
+<link rel="preload" href="/pt-br/estilo/fontes/outfit.woff2" as="font" type="font/woff2" crossorigin>
+{%- endif %}
+<link rel="stylesheet" href="/pt-br/estilo/base.css">
+<link rel="stylesheet" href="/pt-br/estilo/tema-{{ site.tema }}.css">
+{%- for bloco in jsonld %}
+<script type="application/ld+json">{{ bloco | json | safe }}</script>
+{%- endfor %}
+{%- if site.analytics %}
+<script defer src="/_vercel/insights/script.js"></script>
+{%- endif %}
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="caixa topo-linha">
+    <a class="marca" href="/pt-br"><span class="marca-simbolo" aria-hidden="true">✝</span><span>{{ site.nome }}</span></a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="/pt-br#categorias">Categorias</a></li>
+        <li><a href="/pt-br#artigos">Artigos</a></li>
+        <li><a href="/pt-br/sugira-um-app">Sugira um app</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+{%- if rascunho %}
+<div class="aviso-rascunho">RASCUNHO: esta página só aparece na prévia e não será publicada até ser aprovada.</div>
+{%- endif %}
+<main id="conteudo" class="caixa">
+{%- if migalhas %}
+<nav class="migalhas" aria-label="Você está em">
+  <ol>
+    <li><a href="/pt-br">Início</a></li>
+    {%- for m in migalhas %}
+    <li>{% if m.url %}<a href="{{ m.url }}">{{ m.nome }}</a>{% else %}<span aria-current="page">{{ m.nome }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ol>
+</nav>
+{%- endif %}
+{{ content | safe }}
+</main>
+<footer class="rodape">
+  <div class="caixa rodape-grade">
+    <div>
+      <p class="rodape-marca">{{ site.nome }}</p>
+      <p>Um guia independente de aplicativos cristãos em português, mantido pela <a href="/">Worship Haven</a>. A Worship Haven também publica apps próprios, listados aqui como qualquer outro. <a href="/pt-br/sobre">Saiba mais</a>.</p>
+    </div>
+    <ul>
+      <li><a href="/pt-br/sobre">Sobre o guia</a></li>
+      <li><a href="/pt-br/sugira-um-app">Sugira um app</a></li>
+      <li><a href="/pt-br/anuncie">Anuncie</a></li>
+    </ul>
+  </div>
+  <div class="caixa rodape-legal">© {{ site.ano }} Worship Haven SASU</div>
+</footer>
+</body>
+</html>
