@@ -1,14 +1,18 @@
 ---
+titulo_seo: "Melhores apps de devocional diário (2026)"
 nome: "Melhores apps de devocional diário"
-rascunho: true
+rascunho: false
 ordem: 4
-atualizado_em: 2026-12-03
+publicado_em: 2026-12-04
+atualizado_em: 2026-12-04
 resumo: "Versículo do dia, reflexões curtas e planos de leitura para começar o dia com Deus."
-descricao_seo: "Os melhores apps de devocional diário em português: versículo do dia, reflexões, widgets e planos de leitura bíblica."
+descricao_seo: "Os melhores apps de devocional diário em português: versículo do dia, reflexões curtas, widgets e planos de leitura para começar o dia com Deus."
 categorias: [devocionais]
 apps: [biblia-youversion, glorify, versiculo-do-dia, devocional-versiculo-do-dia, bible-path, meu-pastor-virtual, manna]
 ---
 Um devocional diário é um momento curto com Deus: um versículo, uma reflexão e, muitas vezes, uma oração. Estes apps ajudam a manter esse momento todos os dias, com lembretes, widgets e planos de leitura.
+
+{% resumo apps %}
 
 ## Bíblia (YouVersion)
 
@@ -57,5 +61,19 @@ Transforma o estudo bíblico diário em lições curtas e interativas, como um j
 - **Tem só um minuto?** Um app de versículo do dia ou um widget já ajuda.
 - **Quer algo mais completo?** Prefira apps com planos de leitura e reflexões.
 - **Gosta de desafios?** Apps com sequência diária e lições curtas, como o Manna, motivam a não parar.
+
+## Perguntas frequentes
+
+### O que é um app de devocional?
+
+É um app que traz, todos os dias, um momento curto com Deus: em geral um versículo, uma reflexão e uma oração.
+
+### Existe app de devocional gratuito?
+
+Sim. O app da YouVersion oferece planos e devocionais gratuitos. Vários outros desta lista são gratuitos para baixar, com recursos pagos.
+
+### Como receber um versículo por dia no celular?
+
+Apps como Versículo do dia, Bible Path e Devocional: Versículo Do Dia enviam versículos diários e alguns têm widget para a tela do celular.
 
 Veja todos os [apps de devocional](/pt-br/categoria/devocionais) do guia.

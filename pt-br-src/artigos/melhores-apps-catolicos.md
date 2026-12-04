@@ -1,14 +1,18 @@
 ---
+titulo_seo: "Melhores apps católicos em português (2026)"
 nome: "Melhores apps católicos"
-rascunho: true
+rascunho: false
 ordem: 3
-atualizado_em: 2026-12-03
+publicado_em: 2026-12-04
+atualizado_em: 2026-12-04
 resumo: "Liturgia diária, terço, Liturgia das Horas, horários de missa e orações: apps para o dia a dia do católico."
-descricao_seo: "Os melhores apps católicos em português: liturgia diária, terço, Liturgia das Horas, horários de missa e orações guiadas."
+descricao_seo: "Os melhores apps católicos em português: liturgia diária, terço, Liturgia das Horas, orações guiadas e horários de missa perto de você."
 categorias: [catolicos]
 apps: [pocket-terco, catolico-liturgia-diaria, hallow, liturgia, iliturgia, oremus, horarios-de-missa, devocionario, iterco, iluminar7s]
 ---
 Para o católico, o celular pode ser um bom aliado da vida de oração: dá para acompanhar a liturgia do dia, rezar o terço, encontrar uma missa perto de casa e muito mais. Selecionamos apps em português para cada uma dessas necessidades.
+
+{% resumo apps %}
 
 ## Para rezar o terço
 
@@ -57,5 +61,19 @@ Reflexões diárias sobre o Evangelho, Bíblia e orações.
 {% app "horarios-de-missa" %}
 
 Mostra igrejas católicas perto de você e os horários de missa. Útil em viagens.
+
+## Perguntas frequentes
+
+### Qual app mostra a liturgia diária?
+
+Católico - Liturgia Diária, Liturgia, Pocket Terço e Devocionário trazem as leituras do dia. Para a Liturgia das Horas completa, o iLiturgia é pago e usa os textos oficiais da CNBB.
+
+### Qual app ajuda a rezar o terço?
+
+O Pocket Terço é gratuito e mostra as contas na tela. O iTerço é pago e tem acompanhamento por voz em português.
+
+### Como encontrar horários de missa pelo celular?
+
+O app Horários de Missa mostra igrejas católicas próximas e seus horários. Vale confirmar com a paróquia, pois os horários podem mudar.
 
 Veja todos os [apps católicos](/pt-br/categoria/catolicos) do guia.

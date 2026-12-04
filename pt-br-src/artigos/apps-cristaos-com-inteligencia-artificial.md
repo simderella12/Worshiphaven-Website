@@ -1,14 +1,18 @@
 ---
+titulo_seo: "Apps cristãos com inteligência artificial (2026)"
 nome: "Apps cristãos com inteligência artificial"
-rascunho: true
+rascunho: false
 ordem: 9
-atualizado_em: 2026-12-03
+publicado_em: 2026-12-04
+atualizado_em: 2026-12-04
 resumo: "Apps que usam IA para conversar sobre a Bíblia e a fé, e o que saber antes de usar."
-descricao_seo: "Apps cristãos com inteligência artificial em português: chats bíblicos, devocionais e estudos com IA. Veja como funcionam e os cuidados."
+descricao_seo: "Apps cristãos com inteligência artificial em português: chats bíblicos, devocionais e estudos com IA. Veja como funcionam e os cuidados ao usar."
 categorias: [ia-crista]
 apps: [bible-chat, biblia-ia, meu-pastor-virtual, haven-bible-chat, texto-com-jesus]
 ---
 A inteligência artificial também chegou aos apps cristãos. Hoje existem apps em que você faz perguntas sobre a Bíblia, pede ajuda para entender um texto ou conversa sobre um momento difícil, e recebe respostas com versículos.
+
+{% resumo apps %}
 
 ## Antes de começar: o que saber
 
@@ -45,5 +49,19 @@ Versículos e devocionais diários, orações e um chat com IA para tirar dúvid
 {% app "texto-com-jesus" %}
 
 Aqui a proposta é diferente: você conversa com personagens bíblicos, como Jesus e os apóstolos, interpretados por IA. Lembre-se de que as respostas são geradas por computador, não são palavras dos personagens.
+
+## Perguntas frequentes
+
+### Posso confiar nas respostas de um app de IA sobre a Bíblia?
+
+Use com cuidado. A IA pode errar, inclusive ao citar versículos. Confira sempre na sua Bíblia e converse com sua igreja sobre dúvidas importantes.
+
+### Os apps cristãos com IA são gratuitos?
+
+Todos desta lista são gratuitos para baixar, com compras no app.
+
+### Um app de IA substitui o pastor?
+
+Não. Esses apps podem ajudar no estudo e na reflexão, mas não substituem o acompanhamento de um pastor ou da comunidade.
 
 Veja todos os [apps cristãos com IA](/pt-br/categoria/ia-crista) do guia.

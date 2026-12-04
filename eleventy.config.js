@@ -82,6 +82,18 @@ export default function (cfg) {
 
   // Cartão de app. Nos templates: {% cartao app %}. Nos artigos: {% app "slug-do-app" %}
   cfg.addShortcode("cartao", (a) => cartao(a));
+  // Tabela-resumo nos artigos: {% resumo apps %}
+  cfg.addShortcode("resumo", (slugs = []) => {
+    const linhas = slugs.map((sl) => {
+      const a = appsPorSlug[sl];
+      if (!a) throw new Error(`Tabela cita um app que não existe: "${sl}"`);
+      const d = a.data;
+      const pt = !(d.idiomas || []).length ? "Não verificado" : d.idiomas.includes("pt") ? "Sim" : "Não listado";
+      const android = d.em_breve ? "Em breve" : (d.plataformas || []).includes("android") ? "Sim" : "Não encontrado";
+      return `<tr><th scope="row"><a href="/pt-br/app/${sl}">${esc(d.nome)}</a></th><td>${d.em_breve ? "Em breve" : esc(({ "gratis-com-compras": "Grátis + compras" })[d.preco] || PRECOS[d.preco] || "Não verificado")}</td><td>${android}</td><td>${pt}</td></tr>`;
+    });
+    return `<div class="tabela-rolagem"><table class="tabela-resumo"><caption>Resumo rápido (dados conferidos nas lojas)</caption><thead><tr><th scope="col">App</th><th scope="col">Preço</th><th scope="col">Android</th><th scope="col">Português</th></tr></thead><tbody>${linhas.join("")}</tbody></table></div>`;
+  });
   cfg.addShortcode("app", (slug) => {
     const a = appsPorSlug[slug];
     if (!a) throw new Error(`Um artigo cita um app que não existe: "${slug}"`);

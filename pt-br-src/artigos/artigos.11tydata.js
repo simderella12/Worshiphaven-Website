@@ -15,11 +15,22 @@ export default {
         "@context": "https://schema.org", "@type": "Article",
         headline: d.nome, inLanguage: "pt-BR", mainEntityOfPage: url,
         dateModified: d.atualizado_em instanceof Date ? d.atualizado_em.toISOString().slice(0, 10) : d.atualizado_em,
+        description: d.descricao_seo,
+        datePublished: d.publicado_em instanceof Date ? d.publicado_em.toISOString().slice(0, 10) : d.publicado_em,
+        author: { "@type": "Organization", name: "Worship Haven", url: BASE },
         publisher: { "@type": "Organization", name: "Worship Haven", url: BASE },
+        image: d.apps?.length ? `${BASE}/pt-br/icones/${d.apps[0]}.png` : undefined,
       }];
       if (d.apps?.length) blocos.push({
         "@context": "https://schema.org", "@type": "ItemList", name: d.nome,
         itemListElement: d.apps.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: `${BASE}/pt-br/app/${s}` })),
+      });
+      blocos.push({
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: `${BASE}/pt-br` },
+          { "@type": "ListItem", position: 2, name: d.nome, item: url },
+        ],
       });
       return blocos;
     },

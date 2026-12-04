@@ -6,10 +6,18 @@ og_tipo: article
   <header class="cabecalho-pagina">
     <h1>{{ nome }}</h1>
     {%- if resumo %}<p class="intro">{{ resumo }}</p>{% endif %}
-    <p class="nota">Atualizado em <time datetime="{{ atualizado_em | dataISO }}">{{ atualizado_em | dataBR }}</time>. Nenhum app pagou para aparecer nesta lista{% if apps_patrocinados %}, exceto os marcados como "Patrocinado"{% endif %}.</p>
+    <p class="nota">Publicado em <time datetime="{{ publicado_em | dataISO }}">{{ publicado_em | dataBR }}</time> · Atualizado em <time datetime="{{ atualizado_em | dataISO }}">{{ atualizado_em | dataBR }}</time>. Nenhum app pagou para aparecer nesta lista{% if apps_patrocinados %}, exceto os marcados como "Patrocinado"{% endif %}.</p>
   </header>
   <div class="texto">{{ content | safe }}</div>
+  <p class="aviso-ia">Aviso: partes deste conteúdo foram escritas com a ajuda de inteligência artificial. Os dados dos apps (preço, idiomas e plataformas) foram conferidos nas lojas oficiais na data indicada acima.</p>
 </article>
+{%- set outros = collections.artigos | semEste(page.url) %}
+{%- if outros | length %}
+<aside class="relacionados">
+  <h2>Leia também</h2>
+  <ul class="lista-links">{% for a in outros.slice(0, 4) %}<li><a href="{{ a.url | limpa }}">{{ a.data.nome }}</a></li>{% endfor %}</ul>
+</aside>
+{%- endif %}
 {%- if categorias | length %}
 <aside class="relacionados">
   <h2>Veja também</h2>
